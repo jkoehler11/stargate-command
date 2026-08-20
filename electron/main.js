@@ -209,7 +209,7 @@ ipcMain.handle('catalog:get', async () => {
 ipcMain.handle('catalog:rescan', async () => {
   await catalog.ensure(true);
   syncCustom(); // a rescan rebuilds the merged list, so re-apply custom entries
-  refreshIcons(false);
+  refreshIcons(true); // re-attempt previously-missed icons on a manual rescan
   return clientList();
 });
 
